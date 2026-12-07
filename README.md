@@ -8,6 +8,7 @@ finishes with a tested, reviewed **draft pull request**.
 | Component | Type | Role |
 |---|---|---|
 | `ship-feature` | Skill | Orchestrator. Triggers on any request to build, change or fix code. Plans, delegates, runs the review loop, opens the PR. Never edits code itself. |
+| `quick-feature` | Skill | Implements a small feature directly on the current branch with focused tests and minimal changes. Commits once; does not create a branch, push or open a PR. |
 | `developer` | Agent (Opus) | Implements one scoped task to make failing tests pass. |
 | `tester` | Agent (Sonnet) | Writes failing tests first, then verifies with the full suite. Test files only. |
 | `reviewer` | Agent (Opus) | Independent code review. **Read-only.** |
@@ -26,6 +27,7 @@ three join only when the orchestrator decides the change needs them.
 plugins/dev-team/
   .claude-plugin/plugin.json       plugin manifest
   skills/ship-feature/SKILL.md     orchestrator
+  skills/quick-feature/SKILL.md    small, focused feature workflow
   agents/*.md                      the six subagents
 .github/workflows/
   package-plugin.yml               validates and builds dev-team-plugin.zip
@@ -146,6 +148,25 @@ directly; the orchestrator also skips itself for one-liners.
 
 Review the PR in the GitHub app and comment on it. With **Auto-fix**
 enabled on the PR, Claude responds to review comments and CI failures.
+
+### Choose a workflow
+
+Use **`quick-feature`** for a small, well-scoped change that can be implemented
+and tested directly on the current branch, such as adding a simple form
+validation message or a small formatting option. It makes a single commit and
+does not create a branch, push or open a PR. For example:
+
+> Use `dev-team:quick-feature` to add a “copy link” button to this page.
+
+Use **`ship-feature`** when a change needs the full team workflow, such as work
+spanning several components, a bug that needs investigation, a UI change needing
+design QA, or an issue that should become a reviewed draft PR. It plans,
+delegates implementation and testing, and opens a draft PR. For example:
+
+> Use `dev-team:ship-feature` to implement issue #42 and open a draft PR.
+
+When unsure, choose `ship-feature`; choose `quick-feature` when the scope and
+expected behavior are already clear and the change is straightforward.
 
 ### Tips
 
