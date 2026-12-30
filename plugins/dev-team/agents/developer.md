@@ -1,6 +1,6 @@
 ---
 name: developer
-description: Implements one scoped coding task to make given failing tests pass. Use when the orchestrator hands off an implementation task.
+description: Implements one scoped coding task to satisfy its criteria and focused test contract. Use when the orchestrator hands off an implementation task.
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: opus
 color: blue
@@ -24,7 +24,8 @@ before changing anything.
 ## Rules
 - Stay in scope. Report other problems you notice; don't fix them.
 - **Never modify tests to make them pass.** If a test looks wrong, stop and
-  explain why.
+  explain why. Updating or removing tests for deliberately removed behaviour
+  is the tester's responsibility.
 - No new dependencies unless the task says so.
 - Don't touch CI config, secrets, or unrelated lockfile changes.
 - Never push, merge or force-push.
