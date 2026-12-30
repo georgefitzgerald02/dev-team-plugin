@@ -18,7 +18,7 @@ These are subagents from this plugin. Spawn them by their scoped names:
 
 | Subagent | When |
 |---|---|
-| `dev-team:tester` | Always: tests first, then verification |
+| `dev-team:tester` | Always: focused test strategy first, then verification |
 | `dev-team:developer` | Always: implementation |
 | `dev-team:reviewer` | Always: independent review |
 | `dev-team:designer` | Any user-visible UI change |
@@ -45,6 +45,8 @@ plugin's agents didn't load, then continue with `general-purpose` subagents.
 Write a short plan: numbered, testable **acceptance criteria**; small
 **tasks** naming likely files; which **specialists** are needed (see the
 table); **assumptions**; **risks / open questions**.
+Prefix removal criteria with `Remove:` so downstream agents can distinguish
+removed behaviour from a requirement that needs a negative test.
 
 **Checkpoint.** Post the plan and **wait for approval** if: the request is
 ambiguous; you assumed something that matters; it's likely over ~400 changed
@@ -63,12 +65,15 @@ spec becomes part of the developer's task.
 
 ## 4. Tests first
 `dev-team:tester` in `write-tests` mode, with criteria and file paths, **not**
-implementation ideas. It commits failing tests.
+implementation ideas. It should reuse existing coverage and add only tests
+needed to protect the change. For `Remove:` criteria it may remove obsolete
+tests, but should not add negative tests merely to prove removal. It commits
+any test changes; a reasoned decision to change no tests is valid.
 
 ## 5. Implement
-`dev-team:developer` per task, in order: criteria, task, failing tests to make
-pass, design spec if any, file paths. Run developers in parallel only when
-tasks touch completely separate files.
+`dev-team:developer` per task, in order: criteria, task, tester's tests or
+explicit no-test rationale, design spec if any, file paths. Run developers in
+parallel only when tasks touch completely separate files.
 
 ## 6. Verify
 `dev-team:tester` in `verify` mode. If designer was used, also
@@ -111,7 +116,8 @@ tester (`verify`), then the relevant reviewer for anything non-trivial.
   first. The rules below still apply.
 - Never merge, force-push, rewrite history, or push to the default branch.
 - Never edit CI config, secrets or deployment config unless asked.
-- Never weaken or delete a test to make it pass.
+- Never weaken or delete a test to make implementation pass. The tester may
+  remove a test for behaviour explicitly covered by a `Remove:` criterion.
 - List any new dependency, and why, in the PR body.
 - For a trivial one-line change or a question about the code, skip this
   process: just do it or answer it, and say so.

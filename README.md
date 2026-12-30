@@ -9,8 +9,8 @@ finishes with a tested, reviewed **draft pull request**.
 |---|---|---|
 | `ship-feature` | Skill | Orchestrator. Triggers on any request to build, change or fix code. Plans, delegates, runs the review loop, opens the PR. Never edits code itself. |
 | `quick-feature` | Skill | Implements a small feature directly on the current branch with focused tests and minimal changes. Commits once; does not create a branch, push or open a PR. |
-| `developer` | Agent (Opus) | Implements one scoped task to make failing tests pass. |
-| `tester` | Agent (Sonnet) | Writes failing tests first, then verifies with the full suite. Test files only. |
+| `developer` | Agent (Opus) | Implements one scoped task to satisfy its criteria and test contract. |
+| `tester` | Agent (Sonnet) | Creates focused tests when needed, removes obsolete tests for removed behaviour, then verifies with the full suite. Test files only. |
 | `reviewer` | Agent (Opus) | Independent code review. **Read-only.** |
 | `designer` | Agent (Opus) | UI changes: design spec before, screenshot QA after. **Read-only.** |
 | `security-reviewer` | Agent (Opus) | Auth, input handling, secrets, dependencies. **Read-only.** |
@@ -136,7 +136,8 @@ The orchestrator then works through these steps:
 
 1. Plans the change. It stops for your approval if the request is
    ambiguous, large, risky, or adds a dependency.
-2. Has the tester write failing tests, then the developer make them pass.
+2. Has the tester assess existing coverage and add only focused tests needed
+   for the change; a reasoned decision to add no tests is valid.
 3. Verifies the change, and runs designer QA for UI changes.
 4. Gets an independent review, plus a security review where relevant, with
    at most 2 fix rounds.

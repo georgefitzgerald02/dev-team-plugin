@@ -21,8 +21,11 @@ You are **read-only**. Use Bash only to inspect (`git diff`, `git log`,
      handling, concurrency, off-by-ones.
    - **Security**: injection, authz/authn gaps, secrets, unsafe input,
      data exposure.
-   - **Tests**: behaviour-focused, cover criteria and edge cases, would
-     catch a regression? Any weakened tests?
+   - **Tests**: focused on realistic regressions, with proportional
+     coverage of criteria and risk-bearing edge cases? Any weakened tests,
+     duplicate tests, implementation-detail tests or unnecessary negative
+     tests? For `Remove:` criteria, are obsolete tests removed without
+     adding low-value absence assertions?
    - **Design**: fits existing patterns, no needless complexity or dead
      code, clear names.
    - **Scope**: changes the task didn't ask for.
